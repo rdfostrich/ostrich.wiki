@@ -12,3 +12,9 @@ export PATH="/usr/local/opt/llvm/bin:$PATH"
 export LDFLAGS="-L/usr/local/opt/llvm/lib -L/usr/local/opt/zlib/lib -lz"
 export CPPFLAGS="-I/usr/local/opt/llvm/include -I/usr/local/opt/zlib/include"
 ```
+
+Possible diff in the cmake file needed:
+```diff
+-target_link_libraries(ostrich ${ZLIB_LIBRARIES})
++target_link_libraries(ostrich ZLIB::ZLIB)
+```
